@@ -115,7 +115,7 @@ def video(content):
     item = make(out, content)
     send(target, {"content": "**Today's TikTok.** Save it, add a pris sound, post it. Caption:\n"
                              f"```\n{item['caption']} {settings['caption_end']}\n```"}, out)
-    print(f"Sent today's video to #{settings['channel']}: {item['text'].replace('|', ' ')}")
+    print(f"Sent today's video to #{settings['channel']}: {item['text']}")
 
 
 def main():

@@ -2,67 +2,64 @@
   "server_name_contains": "PR1SVX",
   "videos": {
     "channel": "mod-chat",
-    "end_card": [
-      "the pr1svx community",
-      "fan server",
-      "link in bio"
-    ],
+    "small_text": "fan server, link in bio",
+    "seconds": 7,
     "caption_end": "(fan server, link in bio) #pr1svx #remix #visualizer",
     "items": [
       {
-        "text": "you like|pr1svx?|there's a whole|server for that",
+        "text": "you like pr1svx? then you should join our community!",
         "caption": "you like pr1svx? come hang out"
       },
       {
-        "text": "which pris song|is the most|underrated?",
+        "text": "which pris song is the most underrated?",
         "caption": "most underrated pris song? go"
       },
       {
-        "text": "help us find|his lost media",
+        "text": "help us find pris's lost media",
         "caption": "we're looking for pris's lost media"
       },
       {
-        "text": "worst pris|remake wins",
+        "text": "worst pris remake wins",
         "caption": "worst remake wins. it still has to be recognizable"
       },
       {
-        "text": "what was your|first pris song?",
+        "text": "what was your first pris song?",
         "caption": "first pris song you ever heard?"
       },
       {
-        "text": "you only get|three pris songs.|pick.",
+        "text": "you only get to keep three pris songs. which ones?",
         "caption": "you can only keep three. which ones"
       },
       {
-        "text": "what should pris|remix next?",
+        "text": "what should pris remix next?",
         "caption": "what should pris remix next?"
       },
       {
-        "text": "got a deleted|pris song|saved?",
+        "text": "got a deleted pris song saved?",
         "caption": "check your old downloads"
       },
       {
-        "text": "wings or|crystals?",
+        "text": "wings or crystals?",
         "caption": "best pris visualizer: wings or crystals?"
       },
       {
-        "text": "made a|pris remake?|let us hear it",
+        "text": "made a pris remake? let us hear it",
         "caption": "drop your remakes"
       },
       {
-        "text": "show us your|pris visualizer",
+        "text": "show us your pris visualizer",
         "caption": "post your visualizer remakes"
       },
       {
-        "text": "rate your favorite|pris song|out of 10",
+        "text": "rate your favorite pris song out of 10",
         "caption": "rate your favorite pris song out of 10"
       },
       {
-        "text": "best pris drop|of all time?",
+        "text": "best pris drop of all time?",
         "caption": "best pris drop ever?"
       },
       {
-        "text": "nobody you know|likes pr1svx?|we do",
+        "text": "nobody you know likes pr1svx? we do",
         "caption": "found your people"
       }
     ]
