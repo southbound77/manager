@@ -1,6 +1,6 @@
 # manager
 
-Runs VX Bot for The PR1SVX Community, a pr1svx fan server.
+Runs VX for The PR1SVX Community, a pr1svx fan server.
 
 - **Daily TikTok video:** makes a short vertical video every day and sends it to #mod-chat with a caption. Someone still has to post it on TikTok.
 - **Weekly Discord posts:** a challenge on Monday, a poll on Wednesday, song of the week on Friday and a question on Sunday.
@@ -9,9 +9,9 @@ Runs VX Bot for The PR1SVX Community, a pr1svx fan server.
 
 ## Setup
 
-Add VX Bot's token under **Settings > Secrets and variables > Actions** as `DISCORD_BOT_TOKEN`. Never put the token in a file.
+Add VX's token under **Settings > Secrets and variables > Actions** as `DISCORD_BOT_TOKEN`. Never put the token in a file.
 
-On VX Bot's page in the Developer Portal, turn on **Presence Intent**. Song counting needs it.
+On VX's page in the Developer Portal, turn on **Presence Intent**. Song counting needs it.
 
 To run something right now, go to **Actions**, pick a workflow and tap **Run workflow**.
 

@@ -60,7 +60,7 @@ def presences(guild_id):
         code = err.rcvd.code if err.rcvd else None
         raise SystemExit({
             4004: "The bot token is wrong. Reset it on the bot's page and update the secret.",
-            4014: "Turn on Presence Intent on VX Bot's page in the Developer Portal, then run this again.",
+            4014: "Turn on Presence Intent on VX's page in the Developer Portal, then run this again.",
         }.get(code, f"Discord closed the connection ({code})."))
     except TimeoutError:
         raise SystemExit("Discord took too long to answer. It'll try again next time.")

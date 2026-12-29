@@ -1,4 +1,4 @@
-"""Runs VX Bot's posts for The PR1SVX Community.
+"""Runs VX's posts for The PR1SVX Community.
 
   python manager.py video            make today's TikTok video and send it to the mod channel
   python manager.py songs            count what opted-in people are playing on Spotify right now
@@ -57,7 +57,7 @@ def api(method, path, body=None, file=None):
                 continue
             hint = {
                 401: "The bot token is wrong. Reset it on the bot's page and update the secret.",
-                403: "VX Bot can't see or post in that channel. Check the channel's permissions.",
+                403: "VX can't see or post in that channel. Check the channel's permissions.",
                 413: "The video is too big for Discord.",
             }.get(err.code, "")
             sys.exit(f"Discord said no to {method} {path} ({err.code}): {text}\n{hint}")
@@ -68,7 +68,7 @@ def server(content):
     match = content["server_name_contains"]
     guilds = [g for g in api("GET", "/users/@me/guilds") if match.lower() in g["name"].lower()]
     if len(guilds) != 1:
-        sys.exit(f"VX Bot should be in exactly one server with '{match}' in its name, but it's in {len(guilds)}.")
+        sys.exit(f"VX should be in exactly one server with '{match}' in its name, but it's in {len(guilds)}.")
     return guilds[0]["id"]
 
 
