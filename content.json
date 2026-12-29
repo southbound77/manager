@@ -1,5 +1,104 @@
 {
   "server_name_contains": "PR1SVX",
+  "song": {
+    "channel_id": "1587226317546586285",
+    "card_id": "1587270835188531273",
+    "emoji": "🎵",
+    "min_plays": 3
+  },
+  "weekly": {
+    "monday": {
+      "channel": "challenges",
+      "title": "This week's challenge",
+      "footer": "Post your entry here. Most reactions by Sunday wins the <@&1587226228836802673> role.",
+      "items": [
+        "Make the worst pris remake possible. It has to still be recognizable.",
+        "Take any song that has nothing to do with pris and remix 15 seconds of it in his style.",
+        "Make a wallpaper or phone background based on one of his visualizers.",
+        "Recreate one sound from a pris song as close as you can. Post yours next to the original.",
+        "Draw a cover for a pris song that never got a good one.",
+        "Make a visualizer using only black, white and grey.",
+        "Remake a pris snippet using only your phone.",
+        "Redesign the server icon."
+      ]
+    },
+    "wednesday": {
+      "channel": "polls",
+      "items": [
+        {
+          "question": "Best pris visualizer style?",
+          "answers": [
+            "Wings",
+            "Crystals",
+            "Emeralds",
+            "Rectangle"
+          ]
+        },
+        {
+          "question": "What makes a pris song hit?",
+          "answers": [
+            "The drums",
+            "The bass",
+            "The melody",
+            "The vocals",
+            "The visualizer"
+          ]
+        },
+        {
+          "question": "How did you find pris?",
+          "answers": [
+            "TikTok",
+            "YouTube",
+            "A friend",
+            "Someone's remake",
+            "No idea"
+          ]
+        },
+        {
+          "question": "What should next week's challenge be about?",
+          "answers": [
+            "Remixing",
+            "Visualizers",
+            "Art",
+            "Something stupid"
+          ]
+        },
+        {
+          "question": "Where do you listen to pris the most?",
+          "answers": [
+            "In bed",
+            "In a car",
+            "Gaming",
+            "At school or work",
+            "Literally everywhere"
+          ]
+        },
+        {
+          "question": "What do you want to see more of here?",
+          "answers": [
+            "Remakes",
+            "Lost media",
+            "Listening parties",
+            "Memes"
+          ]
+        }
+      ]
+    },
+    "sunday": {
+      "channel": "chat",
+      "title": "Question of the week",
+      "items": [
+        "What's the first pris song you ever heard?",
+        "Which pris song would you play for someone who's never heard of him?",
+        "What's something of his you remember that you can't find anywhere anymore?",
+        "What song do you wish pris would remix?",
+        "Which pris song is the most underrated?",
+        "Which pris visualizer fits its song the best?",
+        "You can only keep three pris songs. Which three?",
+        "What are you working on right now? Unfinished stuff counts."
+      ]
+    }
+  },
   "videos": {
     "channel": "mod-chat",
     "small_text": "fan server, link in bio",
@@ -63,105 +162,5 @@
         "caption": "found your people"
       }
     ]
-  },
-  "weekly": {
-    "monday": {
-      "channel": "challenges",
-      "title": "## This week's challenge",
-      "footer": "Post your entry here. Most reactions by Sunday wins the Challenge Winner role.",
-      "items": [
-        "Make the worst pris remake possible. It has to still be recognizable.",
-        "Take any song that has nothing to do with pris and remix 15 seconds of it in his style.",
-        "Make a wallpaper or phone background based on one of his visualizers.",
-        "Recreate one sound from a pris song as close as you can. Post yours next to the original.",
-        "Draw a cover for a pris song that never got a good one.",
-        "Make a visualizer using only black, white and grey.",
-        "Remake a pris snippet using only your phone.",
-        "Redesign the server icon."
-      ]
-    },
-    "wednesday": {
-      "channel": "polls",
-      "title": "## Poll of the week",
-      "items": [
-        {
-          "question": "Best pris visualizer style?",
-          "answers": [
-            "Wings",
-            "Crystals",
-            "Emeralds",
-            "Rectangle"
-          ]
-        },
-        {
-          "question": "What makes a pris song hit?",
-          "answers": [
-            "The drums",
-            "The bass",
-            "The melody",
-            "The vocals",
-            "The visualizer"
-          ]
-        },
-        {
-          "question": "How did you find pris?",
-          "answers": [
-            "TikTok",
-            "YouTube",
-            "A friend",
-            "Someone's remake",
-            "No idea"
-          ]
-        },
-        {
-          "question": "What should next week's challenge be about?",
-          "answers": [
-            "Remixing",
-            "Visualizers",
-            "Art",
-            "Something stupid"
-          ]
-        },
-        {
-          "question": "Where do you listen to pris the most?",
-          "answers": [
-            "In bed",
-            "In a car",
-            "Gaming",
-            "At school or work",
-            "Literally everywhere"
-          ]
-        },
-        {
-          "question": "What do you want to see more of here?",
-          "answers": [
-            "Remakes",
-            "Lost media",
-            "Listening parties",
-            "Memes"
-          ]
-        }
-      ]
-    },
-    "friday": {
-      "channel": "song-of-the-week",
-      "title": "## Song of the week",
-      "footer": "Rate it out of 10 and say why.",
-      "items": []
-    },
-    "sunday": {
-      "channel": "chat",
-      "title": "## Question of the week",
-      "items": [
-        "What's the first pris song you ever heard?",
-        "Which pris song would you play for someone who's never heard of him?",
-        "What's something of his you remember that you can't find anywhere anymore?",
-        "What song do you wish pris would remix?",
-        "Which pris song is the most underrated?",
-        "Which pris visualizer fits its song the best?",
-        "You can only keep three pris songs. Which three?",
-        "What are you working on right now? Unfinished stuff counts."
-      ]
-    }
   }
 }

@@ -1,6 +1,7 @@
 """Runs VX Bot's posts for The PR1SVX Community.
 
   python manager.py video            make today's TikTok video and send it to the mod channel
+  python manager.py songs            count what opted-in people are playing on Spotify right now
   python manager.py weekly           post today's challenge, poll, song or question
   python manager.py weekly monday    post a certain day's activity now
 
@@ -15,6 +16,8 @@ import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
+
+import songs
 
 API = "https://discord.com/api/v10"
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
@@ -61,12 +64,16 @@ def api(method, path, body=None, file=None):
     sys.exit("Discord kept rate limiting. Run it again in a few minutes.")
 
 
-def channel(content, name):
+def server(content):
     match = content["server_name_contains"]
     guilds = [g for g in api("GET", "/users/@me/guilds") if match.lower() in g["name"].lower()]
     if len(guilds) != 1:
         sys.exit(f"VX Bot should be in exactly one server with '{match}' in its name, but it's in {len(guilds)}.")
-    for c in api("GET", f"/guilds/{guilds[0]['id']}/channels"):
+    return guilds[0]["id"]
+
+
+def channel(content, name):
+    for c in api("GET", f"/guilds/{server(content)}/channels"):
         if c["name"].lower() == name.lower() and c["type"] in (0, 5):
             return c["id"]
     sys.exit(f"There's no #{name} channel in the server.")
@@ -88,17 +95,24 @@ def weekly_body(content, day, date):
     week = (date - WEEK_ZERO).days // 7
     item = plan["items"][week % len(plan["items"])]
     if isinstance(item, dict):
-        return plan["channel"], {"content": plan["title"], "poll": {
+        return plan["channel"], {"poll": {
             "question": {"text": item["question"]},
             "answers": [{"poll_media": {"text": a}} for a in item["answers"]],
             "duration": 96, "allow_multiselect": False,
         }}
-    text = f"{plan['title']}\n{item}\n{plan.get('footer', '')}".strip()
-    return plan["channel"], {"content": text}
+    # First sentence big, anything after it in normal text, same as the welcome and rules cards.
+    big, dot, rest = item.partition(". ")
+    embeds = [{"color": songs.LIGHT, "description": f"-# {plan['title']}\n# {big}{dot.strip()}\n{rest}".strip()}]
+    if plan.get("footer"):
+        embeds.append({"color": songs.DARK, "description": plan["footer"]})
+    return plan["channel"], {"embeds": embeds}
 
 
 def weekly(content, day=None):
     day = (day or DAYS[today().weekday()]).lower()
+    if day == "friday":
+        songs.post(api, send, content)
+        return
     name, body = weekly_body(content, day, today())
     if not body:
         print(f"Nothing to post for {day}. If that's wrong, check its list in content.json.")
@@ -122,13 +136,18 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
     extra = sys.argv[2] if len(sys.argv) > 2 else None
     content = json.loads(Path(__file__).with_name("content.json").read_text(encoding="utf-8"))
-    if mode not in ("video", "weekly"):
-        sys.exit("Use: manager.py video, or manager.py weekly [day]")
+    if mode not in ("video", "weekly", "songs"):
+        sys.exit("Use: manager.py video, manager.py songs, or manager.py weekly [day]")
     if not os.environ.get("DISCORD_BOT_TOKEN"):
         print("DISCORD_BOT_TOKEN is missing. Add it under Settings > Secrets and variables > Actions.")
         # Scheduled runs skip quietly, so GitHub doesn't send a failure email every day before setup.
         sys.exit(0 if os.environ.get("GITHUB_EVENT_NAME") == "schedule" else 1)
-    video(content) if mode == "video" else weekly(content, extra)
+    if mode == "video":
+        video(content)
+    elif mode == "songs":
+        songs.count(api, content, server(content))
+    else:
+        weekly(content, extra)
 
 
 if __name__ == "__main__":

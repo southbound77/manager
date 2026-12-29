@@ -1,0 +1,24 @@
+name: Count songs
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: songs
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: songs-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: songs-
+      - run: pip install --quiet websockets
+      - run: python3 manager.py songs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
