@@ -1,0 +1,23 @@
+name: Weekly Discord posts
+on:
+  schedule:
+    # 22:17 UTC is 4:17 PM Central in winter, 5:17 PM in summer
+    - cron: "17 22 * * 0,1,3,5"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: Which day's activity to post now
+        type: choice
+        options: [monday, wednesday, friday, sunday]
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 manager.py weekly $DAY
+        env:
+          DAY: ${{ inputs.day }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
